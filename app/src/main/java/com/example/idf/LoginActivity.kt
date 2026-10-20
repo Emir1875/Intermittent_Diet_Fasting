@@ -21,7 +21,6 @@ class LoginActivity : AppCompatActivity() {
             val username = binding.etUsername.text.toString().trim()
             val password = binding.etPassword.text.toString().trim()
 
-            // Aturan Login: Validasi terisi & username sama persis dengan password
             if (username.isNotEmpty() && username == password) {
                 Toast.makeText(this, "Selamat datang, $username!", Toast.LENGTH_SHORT).show()
 

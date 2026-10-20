@@ -19,17 +19,14 @@ class BaseActivity : AppCompatActivity() {
         binding = ActivityBaseBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Hilangkan jarak kosong di bagian bawah Bottom Navigation
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
             insets
         }
 
-        // Tampilkan HomeFragment sebagai fragment awal
         replaceFragment(HomeFragment())
 
-        // Handler klik item Bottom Navigation
         binding.bottomNavView.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.home -> {
@@ -45,6 +42,7 @@ class BaseActivity : AppCompatActivity() {
                     true
                 }
                 else -> false
+
             }
         }
     }
@@ -55,13 +53,11 @@ class BaseActivity : AppCompatActivity() {
             .commit()
     }
 
-    // Memasang Option Menu (main_menu.xml) dari MainActivity
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.main_menu, menu)
         return true
     }
 
-    // Aksi klik menu Toolbar (About & Logout)
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.action_about -> {
@@ -76,7 +72,6 @@ class BaseActivity : AppCompatActivity() {
         }
     }
 
-    // Dialog Konfirmasi Logout & Bersihkan Session SharedPreferences
     private fun showLogoutDialog() {
         val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
         AlertDialog.Builder(this)

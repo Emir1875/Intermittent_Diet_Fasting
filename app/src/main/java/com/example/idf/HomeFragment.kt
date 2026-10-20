@@ -23,14 +23,11 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Set Toolbar
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
         (requireActivity() as AppCompatActivity).supportActionBar?.title = "IDF Dashboard"
 
-        // Set Fragment Fasting sebagai tampilan awal di dalam Home
         replaceChildFragment(FastingFragment())
 
-        // Listener klik tombol switcher
         binding.btnTabFasting.setOnClickListener {
             replaceChildFragment(FastingFragment())
         }

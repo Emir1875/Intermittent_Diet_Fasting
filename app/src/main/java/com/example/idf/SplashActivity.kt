@@ -31,9 +31,9 @@ class SplashActivity : AppCompatActivity() {
 
     private fun navigateToNext(isLogin: Boolean) {
         if (!isFinishing) {
-            val target = if (isLogin) BaseActivity::class.java else LoginActivity::class.java //[cite: 66]
+            val target = if (isLogin) BaseActivity::class.java else LoginActivity::class.java
             startActivity(Intent(this, target))
-            finish() //[cite: 66]
+            finish()
         }
     }
 }

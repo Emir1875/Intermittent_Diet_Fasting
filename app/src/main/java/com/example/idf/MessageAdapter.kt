@@ -12,30 +12,28 @@ import com.google.android.material.snackbar.Snackbar
 class MessageAdapter(
     context: Context,
     private val messages: List<MessageModel>
-) : ArrayAdapter<MessageModel>(context, 0, messages) { //[cite: 72, 73]
+) : ArrayAdapter<MessageModel>(context, 0, messages) {
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-        val binding = ItemMessageBinding.inflate(LayoutInflater.from(context), parent, false) //[cite: 73]
+        val binding = ItemMessageBinding.inflate(LayoutInflater.from(context), parent, false)
         val view = binding.root
-        val data = messages[position] //[cite: 73]
+        val data = messages[position]
 
-        // Load Foto dari URL memakai Glide[cite: 70, 73]
         Glide.with(context)
             .load(data.avatarUrl)
-            .into(binding.avatarImg) //[cite: 73]
+            .into(binding.avatarImg)
 
-        binding.textSender.text = data.senderName //[cite: 73]
-        binding.textMessage.text = data.messageText //[cite: 73]
+        binding.textSender.text = data.senderName
+        binding.textMessage.text = data.messageText
 
-        // Aksi Klik per baris[cite: 70, 73]
         view.setOnClickListener {
             Snackbar.make(
                 parent,
                 "Pesan dari ${data.senderName}: ${data.messageText}",
                 Snackbar.LENGTH_SHORT
-            ).show() //[cite: 73]
+            ).show()
         }
 
-        return view //[cite: 73]
+        return view
     }
 }

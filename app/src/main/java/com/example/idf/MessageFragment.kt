@@ -18,7 +18,7 @@ class MessageFragment : Fragment() {
         MessageModel("IDF System", "Jadwal berbuka puasa dimulai pukul 18:00.", "https://avatar.iran.liara.run/public/3"),
         MessageModel("Citra", "Artikel tentang Autophagy sudah tersedia di tab More.", "https://avatar.iran.liara.run/public/4"),
         MessageModel("Dika", "Selamat! Kamu telah menyelesaikan puasa 16 jam.", "https://avatar.iran.liara.run/public/5")
-    ) //[cite: 72]
+    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -31,11 +31,11 @@ class MessageFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar) //[cite: 65]
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Messages" //[cite: 65]
+        (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
+        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Messages"
 
-        val adapter = MessageAdapter(requireContext(), messageList) //[cite: 73]
-        binding.listMessageItems.adapter = adapter //[cite: 73]
+        val adapter = MessageAdapter(requireContext(), messageList)
+        binding.listMessageItems.adapter = adapter
     }
 
     override fun onDestroyView() {

@@ -19,10 +19,8 @@ class MainActivity : AppCompatActivity() {
 
         setSupportActionBar(binding.toolbar)
 
-        // Set Fragment default saat pertama dibuka
         replaceFragment(FastingFragment(), addToBackStack = false)
 
-        // Switcher Fragment via Tombol Tab
         binding.btnTabFasting.setOnClickListener { replaceFragment(FastingFragment()) }
         binding.btnTabWater.setOnClickListener { replaceFragment(WaterFragment()) }
         binding.btnTabProgress.setOnClickListener { replaceFragment(ProgressFragment()) }
