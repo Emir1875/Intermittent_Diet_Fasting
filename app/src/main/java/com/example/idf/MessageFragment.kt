@@ -4,21 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.idf.databinding.FragmentMessageBinding
 
 class MessageFragment : Fragment() {
     private var _binding: FragmentMessageBinding? = null
     private val binding get() = _binding!!
-
-    private val messageList = listOf(
-        MessageModel("Dr. Alya", "Jangan lupa minum air 2L hari ini!", "https://avatar.iran.liara.run/public/1"),
-        MessageModel("Coach Budi", "Sisa waktu fasting kamu 2 jam lagi, semangat!", "https://avatar.iran.liara.run/public/2"),
-        MessageModel("IDF System", "Jadwal berbuka puasa dimulai pukul 18:00.", "https://avatar.iran.liara.run/public/3"),
-        MessageModel("Citra", "Artikel tentang Autophagy sudah tersedia di tab More.", "https://avatar.iran.liara.run/public/4"),
-        MessageModel("Dika", "Selamat! Kamu telah menyelesaikan puasa 16 jam.", "https://avatar.iran.liara.run/public/5")
-    )
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -31,11 +23,14 @@ class MessageFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
-        (requireActivity() as AppCompatActivity).supportActionBar?.title = "Messages"
+        val historyList = listOf(
+            MessageModel("16 Jam Puasa", "Berhasil diselesaikan • Kemarin", "16:00 Target"),
+            MessageModel("14 Jam Puasa", "Berhasil diselesaikan • 2 hari lepas", "14:00 Target"),
+            MessageModel("16 Jam Puasa", "Dibatalkan • 3 hari lepas", "08:30 Terhenti")
+        )
 
-        val adapter = MessageAdapter(requireContext(), messageList)
-        binding.listMessageItems.adapter = adapter
+        binding.rvMessages.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvMessages.adapter = MessageAdapter(historyList)
     }
 
     override fun onDestroyView() {

@@ -1,7 +1,7 @@
 package com.example.idf
 
 data class MessageModel(
-    val senderName: String,
-    val messageText: String,
-    val avatarUrl: String
+    val title: String,
+    val description: String,
+    val time: String
 )

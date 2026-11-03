@@ -25,24 +25,25 @@ class BaseActivity : AppCompatActivity() {
             insets
         }
 
-        replaceFragment(HomeFragment())
+        if (savedInstanceState == null) {
+            replaceFragment(HomeFragment())
+        }
 
-        binding.bottomNavView.setOnItemSelectedListener {
-            when (it.itemId) {
+        binding.bottomNavView.setOnItemSelectedListener { item ->
+            when (item.itemId) {
                 R.id.home -> {
                     replaceFragment(HomeFragment())
                     true
                 }
                 R.id.message -> {
-                    replaceFragment(MessageFragment())
+                    replaceFragment(MessageFragment()) // Berfungsi sebagai History IF
                     true
                 }
                 R.id.more -> {
-                    replaceFragment(MoreFragment())
+                    replaceFragment(MoreFragment()) // Berfungsi sebagai Info IF
                     true
                 }
                 else -> false
-
             }
         }
     }
@@ -73,14 +74,12 @@ class BaseActivity : AppCompatActivity() {
     }
 
     private fun showLogoutDialog() {
-        val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
         AlertDialog.Builder(this)
             .setTitle("Logout")
-            .setMessage("Apakah Anda yakin ingin keluar?")
+            .setMessage("Adakah anda yakin ingin keluar?")
             .setPositiveButton("Ya") { _, _ ->
-                val editor = sharedPref.edit()
-                editor.clear()
-                editor.apply()
+                val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
+                sharedPref.edit().clear().apply()
 
                 val intent = Intent(this, LoginActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

@@ -26,22 +26,17 @@ class HomeFragment : Fragment() {
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
         (requireActivity() as AppCompatActivity).supportActionBar?.title = "IDF Dashboard"
 
-        replaceChildFragment(FastingFragment())
-
-        binding.btnTabFasting.setOnClickListener {
-            replaceChildFragment(FastingFragment())
+        // Set sub-tab awal ke Fasting (Progress IF / Start IF)
+        if (savedInstanceState == null) {
+            replaceSubFragment(FastingFragment())
         }
 
-        binding.btnTabWater.setOnClickListener {
-            replaceChildFragment(WaterFragment())
-        }
-
-        binding.btnTabProgress.setOnClickListener {
-            replaceChildFragment(ProgressFragment())
-        }
+        binding.btnTabFasting.setOnClickListener { replaceSubFragment(FastingFragment()) }
+        binding.btnTabWater.setOnClickListener { replaceSubFragment(WaterFragment()) }
+        binding.btnTabProgress.setOnClickListener { replaceSubFragment(ProgressFragment()) }
     }
 
-    private fun replaceChildFragment(fragment: Fragment) {
+    private fun replaceSubFragment(fragment: Fragment) {
         childFragmentManager.beginTransaction()
             .replace(binding.fragmentContainer.id, fragment)
             .commit()
