@@ -14,22 +14,10 @@ class SplashActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.btnGetStarted.setOnClickListener {
-            checkSessionAndNavigate()
+            // Mengarahkan ke Tutorial Screen terlebih dahulu
+            val intent = Intent(this, TutorialActivity::class.java)
+            startActivity(intent)
+            finish()
         }
-    }
-
-    private fun checkSessionAndNavigate() {
-        val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
-        val isLoggedIn = sharedPref.getBoolean("is_logged_in", false)
-
-        val targetActivity = if (isLoggedIn) {
-            BaseActivity::class.java
-        } else {
-            LoginActivity::class.java
-        }
-
-        val intent = Intent(this, targetActivity)
-        startActivity(intent)
-        finish()
     }
 }

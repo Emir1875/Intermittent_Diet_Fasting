@@ -1,5 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Standard IDF Palette -->
+    <color name="idf_primary_green">#2E7D32</color>
+    <color name="idf_bg_light">#F5F7FA</color>
+
+    <!-- Tutorial Screen Palette -->
+    <color name="tutorial_green">#81C784</color>
+    <color name="tutorial_teal">#4DB6AC</color>
+    <color name="tutorial_blue">#64B5F6</color>
+    <color name="dot_selected">#2E7D32</color>
+    <color name="dot_unselected">#BDBDBD</color>
 </resources>
